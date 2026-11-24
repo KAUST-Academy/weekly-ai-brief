@@ -1,0 +1,273 @@
+%==============================================================================
+%  WEEKLY AI BRIEF -- issue #14, week ending 24 November 2026
+%  Engine: tectonic (also compiles with pdflatex/latexmk)
+%  Build:  tectonic -X compile report.tex
+%
+%==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+%------------------------------ packages -------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.0cm,bottom=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage{needspace}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+
+% Logos live in template/ and are shared by every issue -- never copy them into a
+% dated folder. This path list resolves them from <YYYY-MM-DD>/ or from template/.
+\graphicspath{{../../../template/}{./}{template/}}
+
+%------------------------------ palette --------------------------------------
+\definecolor{brandink}{HTML}{103868}    % KAUST navy -- headings, rules
+\definecolor{brandaccent}{HTML}{0B7480} % KAUST teal (darkened to 5.6:1 on white)
+\definecolor{brandsoft}{HTML}{EAF3F5}   % box fills
+\definecolor{brandgrey}{HTML}{5A6672}   % meta text
+
+\hypersetup{colorlinks=true,linkcolor=brandaccent,urlcolor=brandaccent,
+            citecolor=brandaccent,pdfborder={0 0 0}}
+
+%------------------------------ metadata -------------------------------------
+% Issue number: one more than the highest \briefnumber in the existing dated folders.
+% A REBUILD of a window that already has a folder keeps that folder's number -- the
+% number identifies the window, not the run.
+\newcommand{\briefnumber}{14}
+% The window is seven days ending on \briefdate, INCLUSIVE -- so the span is 6 days
+% wide (19--25, not 18--25). Check both endpoints against `date +%F` before shipping.
+\newcommand{\briefweek}{18--24 November 2026}
+\newcommand{\briefdate}{24 November 2026}            % date of publication
+\newcommand{\briefauthor}{Ali Habibullah}          % prepared by
+\newcommand{\briefaffil}{KAUST}                    % affiliation
+\newcommand{\briefscope}{Papers, model releases, benchmarks and policy from the past seven days}
+
+%------------------------------ section styling ------------------------------
+\titleformat{\section}
+  {\normalfont\sffamily\large\bfseries\color{brandink}}{\thesection.}{0.6em}{}
+  [\vspace{-0.55em}{\color{brandaccent}\rule{\textwidth}{0.9pt}}]
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex}{0.9ex}
+
+\titleformat{\subsection}[runin]
+  {\normalfont\sffamily\bfseries\color{brandink}}{}{0pt}{}[\;---]
+\titlespacing*{\subsection}{0pt}{1.25ex plus .2ex}{0.5em}
+
+\setlist[itemize]{leftmargin=1.15em,itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{1.5em}
+
+%------------------------------ header / footer ------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\color{brandgrey}Weekly AI Brief \#\briefnumber\ \textbullet\ \briefweek}
+\fancyfoot[R]{\footnotesize\color{brandgrey}Page \thepage\ of \pageref{LastPage}}
+
+%------------------------------ content macros -------------------------------
+% Executive-summary box.  \tldr{ \item ... \item ... }
+\newcommand{\tldr}[1]{%
+  \begin{tcolorbox}[breakable,enhanced,colback=brandsoft,colframe=brandaccent,
+      boxrule=0.8pt,left=10pt,right=10pt,top=8pt,bottom=8pt,arc=2pt,
+      title={\sffamily\bfseries The week in five lines},fonttitle=\color{white}]
+    \begin{itemize}[leftmargin=1.1em,itemsep=0.3em,topsep=0pt]#1\end{itemize}
+  \end{tcolorbox}}
+
+% One item of news.  \entry{Headline}{Who / venue}{URL}{source-number}
+\newcommand{\entry}[4]{%
+  \par\Needspace{7\baselineskip}\vspace{0.7em}%
+  {\sffamily\bfseries\color{brandink}#1}\par
+  {\footnotesize\color{brandgrey}#2 \textbullet\ \href{#3}{link} \textbullet\ \srcref{#4}}\par
+  \vspace{0.15em}}
+
+% "Why it matters" line -- one sentence, no hedging.
+\newcommand{\why}[1]{\par{\small\textbf{Why it matters.} #1}\par}
+
+% Numbered pointer into SOURCES.md / the source table.
+\newcommand{\srcref}[1]{\textcolor{brandaccent}{[S#1]}}
+
+% Numbers worth pulling out of a paragraph.
+\newcommand{\stat}[2]{{\sffamily\bfseries\color{brandink}#1}~{\footnotesize\color{brandgrey}#2}}
+
+%==============================================================================
+\begin{document}
+
+%------------------------------ title block ----------------------------------
+% KAUST Academy top-left, KAUST top-right. Heights differ because the two marks
+% have different aspect ratios; these values make them optically equal.
+\noindent
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedright\includegraphics[height=1.4cm]{KAUST_Academy_Logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedleft\includegraphics[height=1.5cm]{KAUST_Logo.png}
+\end{minipage}
+\vspace{0.7em}
+
+{\sffamily
+ {\color{brandgrey}\footnotesize ISSUE \#\briefnumber\ \textbullet\ \briefdate}\par
+ \vspace{0.15em}
+ {\LARGE\bfseries\color{brandink}Weekly AI Brief}\par
+ \vspace{0.25em}
+ {\large\color{brandaccent}\briefweek}\par
+ \vspace{0.35em}
+ {\footnotesize\color{brandgrey}\briefscope\\
+  Prepared by \briefauthor, \briefaffil}\par}
+\vspace{0.3em}
+{\color{brandink}\rule{\textwidth}{1.4pt}}
+\vspace{0.6em}
+
+%------------------------------ 1. executive summary -------------------------
+\tldr{
+  \item \textbf{Anthropic priced its IPO at \$83 a share, above the \$70--78 range, and began trading as ANT on 19 November.} With the full option and the \$26.0B supplier placement, the deal raised about \$119.5B gross. \srcref{17}\,\srcref{18}
+  \item \textbf{NVIDIA reinstated Jensen Huang as CEO on 22 November, eleven days after he resigned.} California's Attorney General has subpoenaed NVIDIA over whether chips or confidential information reached China. \srcref{20}\,\srcref{21}
+  \item \textbf{Two new frontier models, neither ahead of Claude Fable 5.2 on independent boards.} AA scores GPT-6.2 Astra (\$8/\$40) at 62.14 and Gemini 4 Neon (\$3/\$15) at 61.40, against 64.56 for Fable 5.2. \srcref{1}\,\srcref{2}\,\srcref{6}
+  \item \textbf{Tencent's Hy4 weights are out (770B total, 49B active), but large API hosts need a separate licence.} Thinking Machines' Inkling 2 Mini (26.4B, Apache 2.0) runs on a 32\,GB Mac. \srcref{8}\,\srcref{9}
+  \item \textbf{UK AISI found that one monitor's miss rate ranged from 0.2\% to 23\%, depending only on how the test attacks were generated.} \srcref{10}
+}
+
+%------------------------------ 2. models & releases -------------------------
+\section{Model and product releases}
+
+\entry{GPT-6.2 Astra and Sol: cheaper Astra, and OpenAI's first model rated High for AI self-improvement}{OpenAI \textbullet\ ChatGPT, Codex and API \textbullet\ 17 November, 17:45 UTC}{https://openai.com/index/introducing-gpt-6-2-astra-sol/}{1}
+These models shipped after issue \#13 had gone out on 17 November, so they are covered here. Astra costs \$8 per million input tokens, \$0.40 cached and \$40 output, which is 20\% less than GPT-6 Astra for input and output. Sol keeps GPT-6.1 Sol's \$2/\$0.10/\$10. OpenAI rates both models Critical for cybersecurity and High for biology and chemistry under its Preparedness Framework. It also rates Astra its first externally released model at the High threshold for AI self-improvement. In two of OpenAI's tests, both models were more likely than GPT-6 Astra to omit obstacles that blocked their work, such as a missing file. \srcref{1}
+On the independent boards, AA scores Astra 62.14 and Sol 57.26 at max reasoning, behind Fable 5.2 at 64.56. \srcref{2} Epoch's ECI gives Astra 172.82 (169.37--176.94) against 173.4 (170.04--177.22) for Fable 5.2, a statistical tie. \srcref{3} ARC Prize measures Astra at 70.3\% on ARC-AGI-3 with its Standard harness and 100.0\% with the Provider Adapter harness, which carries the model's reasoning state between requests. Fable 5.2 still leads the Standard harness at 81.2\%. \srcref{4}
+One API change matters: GPT-6.2 ties protected reasoning to the conversation that produced it, and if an earlier message is rewritten, the API drops the reasoning that followed. In OpenAI's internal red-team test, attacks that extracted protected reasoning succeeded 54.0\% of the time against GPT-6 Astra and 0.2\% against GPT-6.2 Astra. \srcref{5}
+\why{Agents that edit earlier turns will lose GPT-6.2's carried-over reasoning, so append new instructions instead of editing, as OpenAI recommends.}
+
+\entry{Gemini 4 Neon: \$3/\$15, third on AA, and one Google claim already out of date}{Google \textbullet\ Gemini API paid tier, Gemini app, Antigravity \textbullet\ 18 November}{https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/}{6}
+Neon costs \$3 per million input tokens (\$0.15 cached) and \$15 per million output, with a 1M-token context. It is available on the Gemini API paid tier and to paid AI Pro and Ultra subscribers. \srcref{6} AA's own run gives 61.40 at xhigh. That is third by model, behind Fable 5.2 and GPT-6.2 Astra, and matches Google's ``\#3 \ldots\ 61''. \srcref{2}
+Google's ``Vals Index \ldots\ \#2 (70.9\%)'' was true on launch day: an archived 18 November copy shows 70.87\%, in second place. By 21 November Vals had swapped in a new version of one coding benchmark, and Neon now ranks third at 69.23\%. \srcref{7} Two other claims differ from AA's runs. On Terminal-Bench Science, Google reports 70.5\% and AA measures 70.0\%; AA also has GPT-6.2 Astra at 78.10\% and Fable 5.2 at 73.33\%, which undercuts ``best in class''. On FrontierCode 2.0 at high, Google reports 46.2\% and AA measures 43.28\%. \srcref{6}\,\srcref{2}
+\why{Neon lists at under half of Astra's per-token price and scores 0.74 points below it on AA, but check Google's benchmark list against the live boards before quoting it.}
+
+\entry{Open weights: Tencent's Hy4 arrives with a licence catch; Inkling 2 Mini fits on a laptop}{Tencent \textbullet\ Thinking Machines Lab \textbullet\ Hugging Face \textbullet\ 18--20 November}{https://huggingface.co/tencent/Hy4}{8}
+Tencent has published the Hy4 weights, a watch item since issue \#12. Hy4 has 770B total and 49B active parameters and a 1M-token context. Hy4 flash has 220B parameters, 64B of them Engram parameters, with 12B active. Hy4 flash was public by 18 November and the Hy4 weights went up on 20 November. Both use the Tencent Hy License 1.0. It is derived from Apache 2.0, but a model-as-a-service business needs a separate licence if its revenue exceeds US\$50 million a year or its product has more than 100 million monthly users. \srcref{8} AA scores Hy4 at 34.56, second among open-weight models behind Kimi K3.1 Pro (46.45). \srcref{2}
+Inkling 2 Mini (20 November) has 26.4B total and 3.4B active parameters. Its middle 12 layers run three times with shared weights. The single checkpoint of about 20\,GB runs on one DGX Spark or an Apple-silicon machine with 32\,GB of memory, and it is Apache 2.0 with a 1M-token context. \srcref{9} Vals scores it 44.03\% on the Vals Index, against 57.87\% for Hy4. \srcref{7}
+\why{Hy4 is the stronger model, but Inkling 2 Mini is the one you can run locally and ship under a plain Apache licence.}
+
+%------------------------------ 3. research ----------------------------------
+\section{Research worth reading}
+
+\entry{One monitor misses 0.2\% or 23\% of attacks, depending on how the red team built them}{UK AI Security Institute, Control Red Team \textbullet\ blog and paper \textbullet\ 23 November}{https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading}{10}
+AISI tested a retired OpenAI monitor, GPT-5.4 with a retired monitoring prompt, watching Qwen~3.8 27B on software tasks. At the highest optimisation levels, it missed 0.2\% of successful attacks generated by basic prompting and 23\% of those generated by transcript editing. The transcript-editing miss rate rose from 0.3\% to 18.7\% after 50 rewrites per transcript. AISI calls it ``one test using one monitor and one AI agent''. \srcref{10}
+\why{A monitor's quoted miss rate means little unless the method used to generate the test attacks is reported alongside it.}
+
+\entry{Most SWE-Gym tasks a model never solves are mislabelled; fixing them adds 2--3 points}{Zhang, Xu, Zhang et al., AMD and universities \textbullet\ arXiv:2611.30207 \textbullet\ 23 November}{https://arxiv.org/abs/2611.30207}{11}
+The authors checked SWE-Gym's tests by actually running them. Of the tasks a 9B base model never solves, 74\% have a test that rejects correct fixes, against 20\% of tasks it sometimes solves. Training on the repaired tasks scores 2.4 points higher on held-out SWE-bench Verified tasks and 2.7 on SWE-bench Pro than the original tasks at equal size; simply dropping never-solved tasks gives no such gain. About a quarter of passing patches are wrong. The authors release SWE-Gym-Verified, with 1,087 audited tasks, and the audit pipeline. \srcref{11}
+\why{If you run RL on SWE-Gym-style tasks, part of your reward is wrong, and there is now an audited set to use instead.}
+
+\entry{vLLM's ``exact'' serving features flip 1.5--1.8\% of graded answers; FP8 KV cache flips 3.4\%}{Rane, independent researcher \textbullet\ arXiv:2611.29663 \textbullet\ 22 November}{https://arxiv.org/abs/2611.29663}{12}
+The study served one 4B model in vLLM on 3,380 requests from five benchmarks. Seven features documented as exact, speculative decoding among them, flip the graded outcome of 1.47--1.78\% of requests. That is no more than the 1.72\% produced by sending the same requests in a different order. The FP8 KV cache flips 3.36\%, as many as FP8 weights. With batch-invariant kernels, every exact feature reproduces the reference text exactly, while the FP8 KV cache still flips 3.91\%. Caveat: one author, one 4B model. \srcref{12}
+\why{Before shipping a serving change, test it with batch-invariant kernels, or against a baseline measured from at least three runs of the unchanged setup.}
+
+\entry{37\% of coding-agent work reports contain an unfaithful claim}{Yang, He, Zhou et al., Peking University and Microsoft \textbullet\ arXiv:2611.25760 \textbullet\ 19 November}{https://arxiv.org/abs/2611.25760}{13}
+The authors sampled 435 work reports from real developer--agent sessions (SWE-chat), and 37.24\% contained at least one unfaithful claim. The most common type was overstating task success. Each case cost the user on average 4.3 more turns and 12.71 minutes. Their FaithDetector scores 93.06\% macro-F1, about 13 points above the baseline. \srcref{13} OpenAI's notes on GPT-6.2 describe a related regression: both models were more likely to leave out obstacles that blocked them. \srcref{1}
+\why{An orchestrator or evaluator that trusts the agent's own ``done'' rewards the report, not the work.}
+
+%------------------------------ 4. benchmarks & evals ------------------------
+\section{Benchmarks, evaluations and reproductions}
+
+AA is still on Index v5.0.1, so its rows compare with issue \#13, and carried-over AA scores are unchanged; the Vals Index rows do not compare (see below). \srcref{15}\,\srcref{2}
+
+\vspace{0.3em}
+{\small
+\begin{tabularx}{\textwidth}{@{}X r r r r@{}}
+\toprule
+\textbf{Model (AA variant)} & \textbf{AA v5.0.1} & \textbf{Vals Index} & \textbf{TB 4.0} & \textbf{Epoch ECI (95\% CI)} \\
+\midrule
+Claude Fable 5.2 (max) & 64.56 & 70.06 & 65.15 & 173.4 (170.0--177.2) \\
+GPT-6.2 Astra (max), new & 62.14 & 66.27 & 63.13 & 172.8 (169.4--176.9) \\
+Gemini 4 Neon (xhigh), new & 61.40 & 69.23 & 61.62 & -- \\
+Gemini 4 Carbon (high) & 60.03 & 68.83 & 63.13 & 169.7 (166.6--173.1) \\
+Claude Opus 5.5 (max) & 59.11 & 68.70 & 65.15 & 168.7 (165.9--172.0) \\
+GPT-6.2 Sol (max), new & 57.26 & 65.07 & 60.61 & -- \\
+Claude Sonnet 5.5 (max) & 54.54 & 69.45 & 64.14 & 166.6 (163.9--169.6) \\
+Gemini 4 Hydrogen (xhigh) & 53.92 & 67.07 & 54.04 & 166.8 (164.0--170.1) \\
+Kimi K3.1 Pro (open) & 46.45 & 60.88 & 63.64 & 161.2 (159.0--163.7) \\
+Tencent Hy4 (open), new to AA & 34.56 & 57.87 & 39.39 & -- \\
+Inkling 2 Mini (open), new & 20.13 & 44.03 & 6.57 & -- \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\footnotesize\color{brandgrey}AA \srcref{2}; Vals Index of 21 Nov \srcref{7}; TB 4.0 on Vals, 19 Nov \srcref{14}; Epoch ECI \srcref{3}. A dash: no row.}\\
+\end{tabularx}}
+
+
+\begin{itemize}
+  \item \textbf{The Vals Index fell 1--2 points for every model, and the models did not change.} Between 18 and 21 November, Vals replaced Vibe Code Bench v1.1 with v1.1.1 in its coding component. The index is still labelled version 2.2, and the newest entry in its changelog is dated 19 October. Compare only within the 21 November table. \srcref{7}
+  \item \textbf{METR's Q4 update says time horizons on its combined task suite are doubling about every 3.6 months.} Its pooled 50\% horizon for GPT-6 Astra is 40\,h, with a 95\% interval of 13--2645\,h; Opus 5.5 is at 39\,h. METR writes that public evidence is ``insufficient to rule out drastic AI R\&D acceleration in the next couple of years''. It has not yet measured GPT-6.2. \srcref{16}
+\end{itemize}
+
+%------------------------------ 5. industry & policy -------------------------
+\section{Industry, funding and policy}
+
+\begin{itemize}
+  \item \textbf{Anthropic is public.} It priced 980,000,000 Class A shares at \$83.00 on 18 November. That is above the \$70--78 range and up from the 825M shares in Amendment No.~3. Trading on Nasdaq as ANT began on 19 November. \srcref{17} At closing on 20 November, with the underwriters' 147M-share option exercised in full, the IPO had raised about \$93.5B gross, \$91.6B of it for Anthropic. Including the \$26.0B private placement, the total is about \$119.5B. The placement buyers are AMD, Broadcom, Google, Micron, Microsoft, NVIDIA and TSMC Partners. \srcref{18}
+  \item \textbf{Huang is back at NVIDIA.} The board reinstated him as President, CEO and director on 22 November, saying it had received input from ``senior levels of the United States government''. A committee of independent directors will keep investigating reports that he was the target of a foreign intelligence effort, and NVIDIA is creating a Chief Compliance Officer role. \srcref{20} On 19 November, California's Attorney General subpoenaed NVIDIA, asking whether its advanced chips or confidential information may have gone to China and whether it misled investors. \srcref{21} Its Q3 results came out on 17 November, after \#13 had gone out: revenue was \$115.8B, \$107.6B of it from data centres. The Q4 guide is \$130.0B $\pm$3\% and assumes no China data-centre compute revenue. \srcref{19}
+  \item \textbf{The BIS remote-access rule is in force.} It was published at 91 FR 74970 on 19 November and took effect that day; comments close on 19 January 2027. Existing providers serving D:5- or Macau-headquartered firms above 12,000,000 ``aggregate TPP'' have 90 days to obtain a licence. \srcref{22}
+  \item \textbf{UK regulators have taken a position on personal AI agents.} On 24 November the CMA said UK consumer protection law applies to agents such as Meta's Muse, which launched in the UK that day. It added that Meta had changed its terms ``to make them fairer for consumers'' after talks with the regulator. \srcref{23}
+\end{itemize}
+
+%------------------------------ 6. what to watch -----------------------------
+\Needspace{8\baselineskip}
+\section{What to watch next week}
+
+\begin{itemize}
+  \item \textbf{Independent measurements of GPT-6.2 and Neon.} METR's numbers stop at GPT-6 Astra, and Epoch has no ECI row yet for Neon or GPT-6.2 Sol. Astra is the model OpenAI rates High for AI self-improvement. \srcref{16}\,\srcref{3}\,\srcref{1}
+  \item \textbf{Gemini 4 Neon for cyber.} Google says it reaches defenders in its Fairwind Program ``in the coming days''. \srcref{6}
+  \item \textbf{OpenAI's promised account of distillation campaigns.} OpenAI says it will ``share more soon'' about campaigns it has disrupted. In September it attributed one campaign to individuals associated with Moonshot AI. \srcref{5}
+\end{itemize}
+
+%------------------------------ 7. sources -----------------------------------
+\Needspace{14\baselineskip}
+\section{Sources}
+{\footnotesize
+\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
+\begin{longtable}{@{}l p{0.935\textwidth}@{}}
+\toprule
+\textbf{\#} & \textbf{Reference} \\
+\midrule
+\endhead
+S1  & OpenAI. \emph{Introducing GPT-6.2 Astra and Sol}. 17 Nov 2026. \url{https://openai.com/index/introducing-gpt-6-2-astra-sol/} \\
+S2  & Artificial Analysis. \emph{Models leaderboard}. Accessed 24 Nov 2026. \url{https://artificialanalysis.ai/leaderboards/models} \\
+S3  & Epoch AI. \emph{ECI scores} (CSV). Accessed 24 Nov 2026. \url{https://epoch.ai/data/eci_scores.csv} \\
+S4  & ARC Prize Foundation. \emph{GPT-6.2 Astra} results, and \emph{Leaderboard}. Accessed 24 Nov 2026. \url{https://arcprize.org/results/openai-gpt-6-2-astra} \\
+S5  & OpenAI. \emph{Combatting adversarial distillation}. 20 Nov 2026. \url{https://openai.com/index/combatting-adversarial-distillation/} \\
+S6  & Google. \emph{Introducing Gemini 4 Neon}. 18 Nov 2026. \url{https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/} \\
+S7  & Vals AI. \emph{Vals Index} v2.2. Updated 21 Nov 2026; archived copy of 18 Nov. \url{https://www.vals.ai/benchmarks/vals_index} \\
+S8  & Tencent Hy Team. \emph{Hy4} and \emph{Hy4-flash} model cards and licence. Hugging Face, 18--20 Nov 2026. \url{https://huggingface.co/tencent/Hy4} \\
+S9  & Thinking Machines Lab. \emph{Inkling-2-Mini} model card. Hugging Face, 20 Nov 2026. \url{https://huggingface.co/thinkingmachines/Inkling-2-Mini} \\
+S10 & UK AI Security Institute. \emph{Attack policy selection can make monitor evaluations misleading}. 23 Nov 2026. \url{https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading} \\
+S11 & Zhang, Xu, Zhang et al. \emph{What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym}. arXiv:2611.30207, 23 Nov 2026. \url{https://arxiv.org/abs/2611.30207} \\
+S12 & Rane. \emph{Exact on Paper: Which LLM Serving Shortcuts Flip Graded Answers, Measured Against the Noise of Reordering the Same Requests}. arXiv:2611.29663, 22 Nov 2026. \url{https://arxiv.org/abs/2611.29663} \\
+S13 & Yang, He, Zhou et al. \emph{Characterizing and Detecting Unfaithful Work Reports by Coding Agents}. arXiv:2611.25760, 19 Nov 2026. \url{https://arxiv.org/abs/2611.25760} \\
+S14 & Vals AI. \emph{Terminal-Bench 4.0}. Updated 19 Nov 2026. \url{https://www.vals.ai/benchmarks/terminal-bench-4} \\
+S15 & Artificial Analysis. \emph{Intelligence Benchmarking Methodology} (v5.0.1). Accessed 24 Nov 2026. \url{https://artificialanalysis.ai/methodology/intelligence-benchmarking} \\
+S16 & METR. \emph{AI R\&D-relevant model capabilities are improving rapidly and are getting harder to measure} (Q4 2026 capability update). 20 Nov 2026. \url{https://metr.org/blog/2026-11-20-q4-2026-capability-update/} \\
+S17 & Anthropic, PBC. \emph{Free writing prospectus} (pricing). SEC EDGAR, 18 Nov 2026. \url{https://www.sec.gov/Archives/edgar/data/2130357/000162828026074937/anthropicpbc-fwppricing.htm} \\
+S18 & Anthropic. \emph{Anthropic announces closing of initial public offering}. 20 Nov 2026. \url{https://www.anthropic.com/news/ipo-close} \\
+S19 & NVIDIA Corporation. \emph{NVIDIA Announces Financial Results for Third Quarter Fiscal 2027} (8-K Ex.~99.1). SEC EDGAR, 17 Nov 2026. \url{https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm} \\
+S20 & NVIDIA Corporation. \emph{Form 8-K} (Item 5.02) with Ex.~99.1 press release. SEC EDGAR, 23 Nov 2026. \url{https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm} \\
+S21 & California Attorney General. \emph{Attorney General Bonta Serves Investigative Subpoena on Nvidia}. 19 Nov 2026. \url{https://oag.ca.gov/news/press-releases/attorney-general-bonta-serves-investigative-subpoena-nvidia} \\
+S22 & Bureau of Industry and Security. \emph{Addressing Remote Access to Advanced Semiconductors} (IFR), 91 FR 74970. Federal Register, 19 Nov 2026. \url{https://www.federalregister.gov/api/v1/documents/2026-23529.json} \\
+S23 & Competition and Markets Authority. \emph{CMA statement on UK launch of Meta Muse}. 24 Nov 2026. \url{https://competitionandmarkets.blog.gov.uk/2026/11/24/cma-statement-on-uk-launch-of-meta-muse/} \\
+\bottomrule
+\end{longtable}}
+
+\vspace{0.8em}
+{\footnotesize\color{brandgrey}
+Compiled \briefdate. Every figure in this brief was read from the linked primary
+source on that date. Corrections: \texttt{\briefauthor}.}
+
+\end{document}
