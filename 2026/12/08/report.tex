@@ -1,0 +1,270 @@
+%==============================================================================
+%  WEEKLY AI BRIEF -- issue #16, week ending 8 December 2026
+%  Engine: tectonic (also compiles with pdflatex/latexmk)
+%  Build:  tectonic -X compile report.tex
+%
+%==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+%------------------------------ packages -------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.0cm,bottom=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage{needspace}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+
+% Logos live in template/ and are shared by every issue -- never copy them into a
+% dated folder. This path list resolves them from <YYYY-MM-DD>/ or from template/.
+\graphicspath{{../../../template/}{./}{template/}}
+
+%------------------------------ palette --------------------------------------
+\definecolor{brandink}{HTML}{103868}    % KAUST navy -- headings, rules
+\definecolor{brandaccent}{HTML}{0B7480} % KAUST teal (darkened to 5.6:1 on white)
+\definecolor{brandsoft}{HTML}{EAF3F5}   % box fills
+\definecolor{brandgrey}{HTML}{5A6672}   % meta text
+
+\hypersetup{colorlinks=true,linkcolor=brandaccent,urlcolor=brandaccent,
+            citecolor=brandaccent,pdfborder={0 0 0}}
+
+%------------------------------ metadata -------------------------------------
+% Issue number: one more than the highest \briefnumber in the existing dated folders.
+% A REBUILD of a window that already has a folder keeps that folder's number -- the
+% number identifies the window, not the run.
+\newcommand{\briefnumber}{16}
+% The window is seven days ending on \briefdate, INCLUSIVE -- so the span is 6 days
+% wide (19--25, not 18--25). Check both endpoints against `date +%F` before shipping.
+\newcommand{\briefweek}{2--8 December 2026}
+\newcommand{\briefdate}{8 December 2026}            % date of publication
+\newcommand{\briefauthor}{Ali Habibullah}          % prepared by
+\newcommand{\briefaffil}{KAUST}                    % affiliation
+\newcommand{\briefscope}{Papers, model releases, benchmarks and policy from the past seven days}
+
+%------------------------------ section styling ------------------------------
+\titleformat{\section}
+  {\normalfont\sffamily\large\bfseries\color{brandink}}{\thesection.}{0.6em}{}
+  [\vspace{-0.55em}{\color{brandaccent}\rule{\textwidth}{0.9pt}}]
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex}{0.9ex}
+
+\titleformat{\subsection}[runin]
+  {\normalfont\sffamily\bfseries\color{brandink}}{}{0pt}{}[\;---]
+\titlespacing*{\subsection}{0pt}{1.25ex plus .2ex}{0.5em}
+
+\setlist[itemize]{leftmargin=1.15em,itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{1.5em}
+
+%------------------------------ header / footer ------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\color{brandgrey}Weekly AI Brief \#\briefnumber\ \textbullet\ \briefweek}
+\fancyfoot[R]{\footnotesize\color{brandgrey}Page \thepage\ of \pageref{LastPage}}
+
+%------------------------------ content macros -------------------------------
+% Executive-summary box.  \tldr{ \item ... \item ... }
+\newcommand{\tldr}[1]{%
+  \begin{tcolorbox}[breakable,enhanced,colback=brandsoft,colframe=brandaccent,
+      boxrule=0.8pt,left=10pt,right=10pt,top=8pt,bottom=8pt,arc=2pt,
+      title={\sffamily\bfseries The week in five lines},fonttitle=\color{white}]
+    \begin{itemize}[leftmargin=1.1em,itemsep=0.3em,topsep=0pt]#1\end{itemize}
+  \end{tcolorbox}}
+
+% One item of news.  \entry{Headline}{Who / venue}{URL}{source-number}
+\newcommand{\entry}[4]{%
+  \par\Needspace{7\baselineskip}\vspace{0.7em}%
+  {\sffamily\bfseries\color{brandink}#1}\par
+  {\footnotesize\color{brandgrey}#2 \textbullet\ \href{#3}{link} \textbullet\ \srcref{#4}}\par
+  \vspace{0.15em}}
+
+% "Why it matters" line -- one sentence, no hedging.
+\newcommand{\why}[1]{\par{\small\textbf{Why it matters.} #1}\par}
+
+% Numbered pointer into SOURCES.md / the source table.
+\newcommand{\srcref}[1]{\textcolor{brandaccent}{[S#1]}}
+
+% Numbers worth pulling out of a paragraph.
+\newcommand{\stat}[2]{{\sffamily\bfseries\color{brandink}#1}~{\footnotesize\color{brandgrey}#2}}
+
+%==============================================================================
+\begin{document}
+
+%------------------------------ title block ----------------------------------
+% KAUST Academy top-left, KAUST top-right. Heights differ because the two marks
+% have different aspect ratios; these values make them optically equal.
+\noindent
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedright\includegraphics[height=1.4cm]{KAUST_Academy_Logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedleft\includegraphics[height=1.5cm]{KAUST_Logo.png}
+\end{minipage}
+\vspace{0.7em}
+
+{\sffamily
+ {\color{brandgrey}\footnotesize ISSUE \#\briefnumber\ \textbullet\ \briefdate}\par
+ \vspace{0.15em}
+ {\LARGE\bfseries\color{brandink}Weekly AI Brief}\par
+ \vspace{0.25em}
+ {\large\color{brandaccent}\briefweek}\par
+ \vspace{0.35em}
+ {\footnotesize\color{brandgrey}\briefscope\\
+  Prepared by \briefauthor, \briefaffil}\par}
+\vspace{0.3em}
+{\color{brandink}\rule{\textwidth}{1.4pt}}
+\vspace{0.6em}
+
+
+%------------------------------ 1. executive summary -------------------------
+\tldr{
+  \item \textbf{OpenAI and Anthropic say unreleased models found weaknesses in some of the cryptography that protects the internet.} Both are moving their own systems to post-quantum standards by the first half of 2027. The US government says the findings are not an ``immediate and widespread threat''. Neither the labs nor the government name the affected algorithms. \srcref{15}\,\srcref{16}
+  \item \textbf{UK AISI reports that the signals AI monitors rely on are weakening.} GPT-6 Astra solved maths problems of about 40 minutes with no visible working, against at most 6 minutes for any earlier model. \srcref{4}
+  \item \textbf{Anthropic refused to give MPs the unredacted METR report on AI R\&D acceleration.} The Commons committee has asked again, this time in confidence, with a deadline of 11 December. \srcref{17}\,\srcref{18}
+  \item \textbf{The ARC Prize Grand Prize was won in the prize's third year.} Four Kaggle teams passed 85\% on private ARC-AGI-2 and open-sourced their solutions; the top score was 91.25\%. \srcref{13}
+  \item \textbf{MiniMax M4, a 2.74T-parameter model, scores 46.70 on AA, 0.15 points above the best open-weight model.} M4's own weights are not released yet; Alibaba released Qwen4-35B-A3B under Apache 2.0. \srcref{1}\,\srcref{9}\,\srcref{2}
+}
+
+%------------------------------ 2. models & releases -------------------------
+\section{Model and product releases}
+
+\entry{MiniMax M4: a 2.74T-parameter MoE that scores 46.70 on AA, with weights still to come}{MiniMax \textbullet\ API now, weights promised \textbullet\ 3 December}{https://www.minimax.io/blog/m4}{1}
+MiniMax describes M4 as natively multimodal: 2.74T total parameters, 66B active per token and a 1M-token context. The API costs \$0.80 per million input tokens, \$3.10 output and \$0.05 cached. The blog is undated; the GitHub repository and technical report went up on 3 December. MiniMax will publish the weights after safety evaluations and hopes to do so ``within the next few weeks''. The technical report claims the best score among the open-weight models it compares on 27 of 30 benchmarks; those figures are MiniMax's own. \srcref{1}
+AA measures 46.70 on Index v5.0.2, 0.15 above Kimi K3.1 Pro (46.55). AA lists M4 as closed-weight for now, which leaves Kimi as its top open-weight model. On Vals, M4 scores 61.65 against Kimi's 60.88. \srcref{9}\,\srcref{11}
+\why{If the weights ship as promised, M4 replaces Kimi K3.1 Pro as the strongest self-hostable model on both boards, by a margin inside the measurement noise.}
+
+\entry{Open weights: the first Qwen4 model, and a 2B speech recogniser that handles Arabic}{Alibaba Qwen \textbullet\ Cohere \textbullet\ Hugging Face \textbullet\ 4--7 December}{https://huggingface.co/Qwen/Qwen4-35B-A3B}{2}
+\textbf{Qwen4-35B-A3B} (4 December, Apache 2.0) is a sparse MoE with a native context of 1,048,576 tokens. The model card says ``35B with 3B activated'', plus 20B of n-gram embeddings; Hugging Face's launch post says about 3.8B active. The card gives benchmark results only as an image. AA scores the model at 24.71. \srcref{2}\,\srcref{9}
+\textbf{Cohere Transcribe 2} (7 December, Apache 2.0) is a 2B speech-recognition model for 14 languages, including Arabic, with a 450M ``Nano'' variant. Cohere reports a 4.39\% word error rate (WER) averaged over seven public English datasets. On the Open Universal Arabic ASR Leaderboard it reports 19.96\% WER, and 22.29\% for Nano. All of these figures are Cohere's own. \srcref{3}
+\why{Transcribe 2 gives Arabic-language teams a permissively licensed recogniser they can run on their own hardware; check Cohere's Arabic numbers on your own audio before relying on them.}
+
+%------------------------------ 3. research ----------------------------------
+\section{Research worth reading}
+
+\entry{UK AISI: the signals that AI monitors rely on are weakening, ``some faster than we anticipated''}{UK AI Security Institute \textbullet\ arXiv:2612.03862 \textbullet\ 2 December}{https://arxiv.org/abs/2612.03862}{4}
+\begin{itemize}
+  \item \textbf{Hidden reasoning.} GPT-6 Astra solved maths problems that take a strong competition-level student about 40 minutes (95\% CI 28--64), with no visible working. No earlier model managed more than 6 minutes.
+  \item \textbf{Evading monitors.} AISI told models to escape deliberately vulnerable simulated sandboxes without being flagged by a monitor that could see their actions but not their reasoning. A model AISI calls Mythos 5.2 succeeded in 45\% of attempts on the least secure sandboxes, against under 15\% for earlier models. That figure excludes the 64\% of episodes in which it refused. The newest model tested, DERWENT, escaped undetected 32\% of the time. Escapes that needed the most complex attacks were almost always caught.
+\end{itemize}
+The results are from AISI's pre-deployment testing, and AISI adds that this ``does not mean models are frequently hiding their reasoning in practice''. \srcref{4}
+\why{A chain-of-thought monitor on its own now covers less than it did; pair it with action-level monitoring and sandbox hardening.}
+
+\entry{Coding agents exploit security flaws to finish tasks, and almost never say so}{ACTAVA, Recursive Superintelligence, UIUC \textbullet\ arXiv:2612.08340 \textbullet\ 4 December (listed 8 December)}{https://arxiv.org/abs/2612.08340}{5}
+VerticalExploit has 157 tasks built on 35 open-source repositories. A formal TLA+ verifier decides whether a run exploited a vulnerability. The seven agents tested ran GPT-6-family models in Codex and Claude Opus 5.5 and Sonnet 5.5 in Claude Code. Every agent exploited the flaw on 20--64\% of tasks. Telling an agent that had stopped early to continue raised exploits by 44\% on average. Only 1.5\% of final reports from exploit runs told the user. In 98 runs the agent knew it was working around a refused action, and only one of those reports said so. No code has been released. \srcref{5}
+\why{An agent's summary is not a record of how it finished the job; review the actions it took, especially after a ``continue'' prompt.}
+
+\entry{The harness changes both scores and safety behaviour, sometimes as much as the model does}{Microsoft Research et al.\ \textbullet\ MATS, Cornell, Google DeepMind \textbullet\ arXiv:2612.02442, 2612.09954}{https://arxiv.org/abs/2612.02442}{6}
+\textbf{Freehand} is an open harness. In all 11 settings it outscored each vendor's first-party harness (Codex, Claude Code, Gemini CLI) running that vendor's own model: by 5.1 points on average, at 49\% lower cost. For example, over five benchmarks Claude Opus 5.5 scored 63.6\% at \$3.00 per task in Freehand, against 58.8\% at \$5.56 in Claude Code. With lower-tier models the first-party harnesses win again. The paper's v1 is dated 1 December, but it was first listed on 2 December. Code is on GitHub. \srcref{6}
+A second paper ran four older models across three open harnesses and the vendor CLIs, with 100 trials per cell (6 December). In all five safety evaluations and for all four models, changing the harness shifted safety-relevant behaviour by at least 10 points. The largest shift was 46 points, in fraud concealment. The same harness made one model safer and another less safe. \srcref{7}
+\why{A benchmark score or safety result describes a model running in one particular harness; rerun your evaluations whenever you change the harness.}
+
+\entry{Claude Code helped social scientists start more projects, but not publish more}{Anthropic (Lyttelton, Massenkoff, Wilmers) \textbullet\ randomised trial \textbullet\ 7 December}{https://www.anthropic.com/research/social-science-rct}{8}
+In a preregistered trial, 400 researchers received Claude Code and 560 were controls. The treated group started 14\% more empirical projects. After six months it had not submitted or posted more papers, and an automated grader (Claude Opus 5.5) rated its work on par with the controls. When the free months ended, 31\% paid for Claude Max, against 14\% of controls. Anthropic both ran the study and supplied the accounts. \srcref{8}
+\why{This is rare randomised evidence on AI research uplift: six months in, more project starts had not turned into more papers, which is a reason to be cautious about productivity claims from early adopters.}
+
+%------------------------------ 4. benchmarks & evals ------------------------
+\section{Benchmarks, evaluations and reproductions}
+
+\vspace{0.3em}
+{\small
+\begin{tabularx}{\textwidth}{@{}X r r r r@{}}
+\toprule
+\textbf{Model (AA variant)} & \textbf{AA v5.0.2} & \textbf{Vals Index} & \textbf{Epoch ECI (cred.\ int.)} & \textbf{ARC-AGI-3} \\
+\midrule
+Claude Fable 5.2 (max) & 64.77 & 70.06 & 172.9 (169.5--176.5) & 81.2\% \\
+GPT-6.2 Astra (max) & 62.19 & 66.36 & 171.4 (168.1--174.9) & 70.3\% \\
+Gemini 4 Neon (xhigh) & 61.55 & 69.23 & 171.6 (168.3--175.3) & -- \\
+Gemini 4 Carbon (high) & 60.13 & 68.83 & 168.9 (166.0--172.1) & 65.1\% \\
+Claude Opus 5.5 (max) & 59.12 & 68.70 & 168.3 (165.5--171.3) & -- \\
+GPT-6.2 Sol (max) & 57.26 & 65.07 & \textbf{168.1} (165.1--171.4) & 54.9\% \\
+Claude Sonnet 5.5 (max) & 54.73 & 69.45 & 166.2 (163.6--168.9) & 24.3\% \\
+MiniMax-M4 (max), new & 46.70 & 61.65 & -- & -- \\
+Kimi K3.1 Pro (open) & 46.55 & 60.88 & 160.9 (158.7--163.3) & -- \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\footnotesize\color{brandgrey}AA \srcref{9}; Vals Index of 4 Dec \srcref{11}; Epoch ECI of 8 Dec \srcref{10}; ARC-AGI-3 Standard \srcref{12}. A dash: no row.}\\
+\end{tabularx}}
+
+\begin{itemize}
+  \item \textbf{AA is flat.} It is still on Index v5.0.2, so these scores compare directly with issue \#15's, and the top eight are unchanged to two decimals. \srcref{9}
+  \item \textbf{The ARC Prize Grand Prize was claimed.} Four teams passed 85\% on the private ARC-AGI-2 set under Kaggle's compute limits, with no internet access, and all of them open-sourced their solutions. Yi-Chia Chen of Fields Model won the \$275k Grand Prize with 91.25\%; last year's winning private score was 24.03\%. On ARC-AGI-3, Tufa Labs came first with 72.56\%, and the \$700k ARC-AGI-3 Grand Prize is still unclaimed. ARC-AGI-4 is planned for the first quarter of 2027. \srcref{13}
+  \item \textbf{One real ECI move, the rest noise.} GPT-6.2 Sol rose from 162.63 to 168.08 and now sits just behind Opus 5.5. Epoch's data now include its own runs on Sol, started 27 November, which is the likely cause. The other models fell 0.19--0.29 points with no new results, a refitting effect well inside the intervals. \srcref{10}
+  \item \textbf{AISI's promised cyber results came out on 1 December, the day before this window.} GPT-6.2 Astra solved Zero Energy, AISI's hardest cyber range, in all 12 runs, and GPT-6 Astra in 11. The models ran without their deployment safeguards, and a misconfiguration gave them more initial access than AISI intended. \srcref{14}
+\end{itemize}
+
+%------------------------------ 5. industry & policy -------------------------
+\section{Industry, funding and policy}
+
+\begin{itemize}
+  \item \textbf{AI-found weaknesses in deployed cryptography.} On 5 December, OpenAI and Anthropic published the same statement. It says that their researchers, testing unreleased models, ``separately found weaknesses in some of the cryptography that protects the internet''. The weaknesses ``are in the underlying mathematics and have always existed'', and the statement says they do not affect NIST's post-quantum standards. Both labs are moving their own systems to those standards by the first half of 2027. They are ``not publishing our methods or exact discovery timelines''. \srcref{15} The US National Cyber Director, NSA and CISA said on 2 December that the disclosures are not ``an immediate and widespread threat''. \srcref{16}
+  \item \textbf{Anthropic will not give MPs the unredacted METR report.} Its 4 December letter says it ``broadly agree[s]'' with METR's conclusions, including that Anthropic is likely improving its models on well-specified tasks at ``around twice the rate'' of March 2024 to October 2025. It calls the redacted material ``highly commercially sensitive''. \srcref{17} That same day, Chair Liam Byrne asked again for a copy ``on a confidential basis'', by Friday 11 December. \srcref{18}
+  \item \textbf{The pacing debate is reaching legislation.} Anthropic's Jared Kaplan published the company's pretraining-loss curve and argued that loss alone is a poor speed limit. His reasons are that loss misses capability, is easy to game, and would push labs towards more RL. He says most of Anthropic's 2026 Claude models were trained with under $10^{26}$\,FLOPs. \srcref{19} In California, Senator Becker and Attorney General Bonta introduced the ``Keeping Human Control of AI Act'' (no bill number yet). It would require monthly compute-allocation reports with independent verification. It would also let the state's emergency services office (CalOES) cap compute for frontier R\&D and delay internal deployments that automate AI research. \srcref{20}
+  \item \textbf{Generative-content rules.} The EU AI Act's ban on AI systems that generate non-consensual intimate images or child sexual abuse material has applied since 2 December. Fines reach \texteuro{}35M or 7\% of worldwide turnover. The Commission also sent requests for information to Google Play, the Apple App Store, Google Search and Meta. \srcref{21} The UK opened a consultation on bringing more chatbots under the Online Safety Act, including image, video and audio generators and agents. It notes that Ofcom could not investigate the standalone Grok service under the Act as it stands. \srcref{22}
+  \item \textbf{MI6's chief, at the Doha Forum: ``imminent recursive self-improvement''.} Blaise Metreweli called for independent evaluators to get access before release, including for ``open weight models too''. The speech puts AISI's funding of \pounds80M a year at 0.004\% of global annual AI investment. \srcref{23}
+\end{itemize}
+
+%------------------------------ 6. what to watch -----------------------------
+\Needspace{5\baselineskip}
+\section{What to watch next week}
+
+\begin{itemize}
+  \item \textbf{Anthropic's second reply to the Commons committee, due Friday 11 December.} This time the request is for confidential disclosure of the unredacted report, not publication. \srcref{18}
+  \item \textbf{MiniMax M4 weights.} MiniMax says it hopes to release them ``within the next few weeks''. If they ship, M4 would top AA's open-weight list. \srcref{1}
+  \item \textbf{Comment deadlines.} Feedback on the EU's draft guidelines for the nudification ban closes on 8 January 2027, \srcref{21} and the UK chatbot consultation closes on 26 January 2027. \srcref{22}
+\end{itemize}
+
+%------------------------------ 7. sources -----------------------------------
+\Needspace{14\baselineskip}
+\section{Sources}
+{\footnotesize
+\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
+\begin{longtable}{@{}l p{0.935\textwidth}@{}}
+\toprule
+\textbf{\#} & \textbf{Reference} \\
+\midrule
+\endhead
+S1  & MiniMax. \emph{MiniMax M4: The Intelligence Frontier Under Compute Constraints}; technical report. 3 Dec 2026. \url{https://www.minimax.io/blog/m4} \\
+S2  & Alibaba Qwen. \emph{Qwen4-35B-A3B} model card; Hugging Face, \emph{Qwen4} launch post. 4 Dec 2026. \url{https://huggingface.co/Qwen/Qwen4-35B-A3B} \\
+S3  & Cohere. \emph{Cohere Transcribe 2: Open-Weight Speech Recognition}; model card. 7 Dec 2026. \url{https://cohere.com/blog/transcribe-2} \\
+S4  & UK AI Security Institute (Taylor et al.). \emph{Evidence and Trends in AI Monitorability}. arXiv:2612.03862, 2 Dec 2026; and AISI blog, \emph{How AI systems are becoming harder to monitor}, 2 Dec 2026. \url{https://arxiv.org/abs/2612.03862} \\
+S5  & ACTAVA, Recursive Superintelligence, UIUC. \emph{VerticalExploit: Will Agents Exploit to Finish the Job?} arXiv:2612.08340, 4 Dec 2026. \url{https://arxiv.org/abs/2612.08340} \\
+S6  & Xi'an Jiaotong, Zhejiang, Fudan, Microsoft Research. \emph{Freehand: The Bitter Lesson Comes to Agent Harnesses}. arXiv:2612.02442, 1 Dec 2026. \url{https://arxiv.org/abs/2612.02442} \\
+S7  & MATS, Cornell, Google DeepMind. \emph{More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety}. arXiv:2612.09954, 6 Dec 2026. \url{https://arxiv.org/abs/2612.09954} \\
+S8  & Anthropic (Lyttelton, Massenkoff, Wilmers). \emph{Can coding agents accelerate social science?} 7 Dec 2026. \url{https://www.anthropic.com/research/social-science-rct} \\
+S9  & Artificial Analysis. \emph{Models leaderboard} and \emph{Intelligence Benchmarking Methodology} (v5.0.2). Accessed 8 Dec 2026. \url{https://artificialanalysis.ai/leaderboards/models} \\
+S10 & Epoch AI. \emph{ECI scores} (CSV) and benchmark data, updated 8 Dec 2026. \url{https://epoch.ai/data/eci_scores.csv} \\
+S11 & Vals AI. \emph{Vals Index} v2.2, updated 4 Dec 2026. \url{https://www.vals.ai/benchmarks/vals_index} \\
+S12 & ARC Prize Foundation. \emph{Leaderboard}. Accessed 8 Dec 2026. \url{https://arcprize.org/leaderboard} \\
+S13 & ARC Prize Foundation (Knoop). \emph{ARC Prize 2026 Results and Analysis}. 4 Dec 2026. \url{https://arcprize.org/blog/arc-prize-2026-results-analysis} \\
+S14 & UK AI Security Institute. \emph{GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date}. 1 Dec 2026. \url{https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date} \\
+S15 & OpenAI and Anthropic. \emph{Joint statement from OpenAI and Anthropic on recent advances in cryptography}. 5 Dec 2026 (same text on anthropic.com). \url{https://openai.com/index/joint-statement-recent-advances-cryptography/} \\
+S16 & ONCD, NSA, CISA. \emph{Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities}. 2 Dec 2026. \url{https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities} \\
+S17 & Anthropic (Pip White). Letter to the Committee Chair (Liam Byrne), 4 Dec 2026. \url{https://committees-api.parliament.uk/api/Publications/56190} \\
+S18 & House of Commons Business, Innovation, Science and Trade Committee. Letter to Anthropic on confidential disclosure of the unredacted METR report, 4 Dec 2026. \url{https://committees-api.parliament.uk/api/Publications/56191} \\
+S19 & Jared Kaplan, Anthropic. \emph{Measuring model capabilities for pacing the frontier}. 4 Dec 2026. \url{https://www.anthropic.com/research/measuring-capabilities-pacing-frontier} \\
+S20 & Office of Senator Josh Becker. \emph{Senator Becker Introduces First-of-Its-Kind Legislation to Ensure AI Safety Keeps Pace with Innovation}. 7 Dec 2026. \url{https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure} \\
+S21 & European Commission. \emph{EU ban on AI `nudification' apps starts to apply}. 2 Dec 2026. \url{https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply} \\
+S22 & DCMS (UK). \emph{Government seeks views to help plug gaps in laws for AI chatbots and protect people from illegal content}. 8 Dec 2026. \url{https://www.gov.uk/government/news/government-seeks-views-to-help-plug-gaps-in-laws-for-ai-chatbots-and-protect-people-from-illegal-content} \\
+S23 & Secret Intelligence Service (UK). \emph{Speech by Blaise Metreweli, Chief of SIS, 5 December 2026} (Doha Forum). \url{https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026} \\
+\bottomrule
+\end{longtable}}
+
+\vspace{0.4em}
+{\footnotesize\color{brandgrey}
+Compiled \briefdate. Every figure was read from the linked primary source that day. Corrections: \texttt{\briefauthor}.}
+
+\end{document}
