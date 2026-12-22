@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.0cm,bottom=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+\graphicspath{{../../../template/}{../../../../template/}{../template/}{./}{template/}}
+
+\definecolor{brandink}{HTML}{103868}
+\definecolor{brandaccent}{HTML}{0B7480}
+\definecolor{brandsoft}{HTML}{EAF3F5}
+\definecolor{brandgrey}{HTML}{5A6672}
+
+\hypersetup{colorlinks=true,linkcolor=brandaccent,urlcolor=brandaccent,
+            citecolor=brandaccent,pdfborder={0 0 0}}
+
+\newcommand{\briefnumber}{18}
+\newcommand{\briefweek}{16--22 December 2026}
+\newcommand{\briefdate}{22 December 2026}
+\newcommand{\briefauthor}{Ali Habibullah}
+\newcommand{\briefaffil}{KAUST}
+\newcommand{\briefscope}{Papers, model releases, benchmarks and policy from the past seven days}
+
+\titleformat{\section}
+  {\normalfont\sffamily\large\bfseries\color{brandink}}{\thesection.}{0.6em}{}
+  [\vspace{-0.55em}{\color{brandaccent}\rule{\textwidth}{0.9pt}}]
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex}{0.9ex}
+
+\titleformat{\subsection}[runin]
+  {\normalfont\sffamily\bfseries\color{brandink}}{}{0pt}{}[\;---]
+\titlespacing*{\subsection}{0pt}{1.25ex plus .2ex}{0.5em}
+
+\setlist[itemize]{leftmargin=1.15em,itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\color{brandgrey}Weekly AI Brief \#\briefnumber\ \textbullet\ \briefweek}
+\fancyfoot[R]{\footnotesize\color{brandgrey}Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\tldr}[1]{%
+  \begin{tcolorbox}[breakable,enhanced,colback=brandsoft,colframe=brandaccent,
+      boxrule=0.8pt,left=10pt,right=10pt,top=8pt,bottom=8pt,arc=2pt,
+      title={\sffamily\bfseries The week in five lines},fonttitle=\color{white}]
+    \begin{itemize}[leftmargin=1.1em,itemsep=0.3em,topsep=0pt]#1\end{itemize}
+  \end{tcolorbox}}
+
+\newcommand{\entry}[4]{%
+  \par\vspace{0.7em}%
+  {\sffamily\bfseries\color{brandink}#1}\par
+  {\footnotesize\color{brandgrey}#2 \textbullet\ \href{#3}{link} \textbullet\ \srcref{#4}}\par
+  \vspace{0.15em}}
+
+\newcommand{\why}[1]{\par{\small\textbf{Why it matters.} #1}\par}
+\newcommand{\srcref}[1]{\textcolor{brandaccent}{[S#1]}}
+\newcommand{\stat}[2]{{\sffamily\bfseries\color{brandink}#1}~{\footnotesize\color{brandgrey}#2}}
+
+\begin{document}
+\begingroup
+\setlength{\parskip}{0.25em}
+\noindent
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedright\includegraphics[height=1.4cm]{KAUST_Academy_Logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedleft\includegraphics[height=1.5cm]{KAUST_Logo.png}
+\end{minipage}
+\vspace{0.7em}
+
+{\sffamily
+ {\color{brandgrey}\footnotesize ISSUE \#\briefnumber\ \textbullet\ \briefdate}\par
+ \vspace{0.15em}
+ {\LARGE\bfseries\color{brandink}Weekly AI Brief}\par
+ \vspace{0.25em}
+ {\large\color{brandaccent}\briefweek}\par
+ \vspace{0.35em}
+ {\footnotesize\color{brandgrey}\briefscope\\
+  Prepared by \briefauthor, \briefaffil}\par}
+\vspace{0.3em}
+{\color{brandink}\rule{\textwidth}{1.4pt}}
+\vspace{0.6em}
+
+{\small\tldr{
+  \item \textbf{Claude Opus 5.6} leads the revised Artificial Analysis index at 65. \srcref{15}\srcref{16}
+  \item \textbf{Mistral 5} releases two open-weight models with 1M-token contexts. \srcref{3}\srcref{4}\srcref{5}
+  \item \textbf{MBZUAI researchers} cut vision-agent development token costs by 59\%. \srcref{10}
+  \item \textbf{TwinEnv-Bench} finds that one environment change cuts mean success from 99.0\% to 48.3\%. \srcref{11}
+  \item \textbf{Four US states} seek independent safety monitoring of high-risk AI. \srcref{23}
+}}
+
+\section{Model and product releases}
+
+\entry{Claude Opus 5.6 and Sonnet 5.6 keep their predecessors' prices}{Anthropic \textbullet\ 21 December \textbullet\ API and Claude apps}{https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6}{1}
+Both models accept 1M tokens and generate up to 128K. Standard input/output prices per million tokens are \$4/\$20 for \texttt{claude-opus-5-6} and \$2/\$10 for \texttt{claude-sonnet-5-6}. Sonnet becomes the free plan's default. Anthropic estimates that Sonnet's greater tool use raises default Claude Code costs by about 10\%. \srcref{2}
+\why{Compare cost per completed task at several effort levels before migrating a coding workload.}
+
+\entry{Mistral 5 Nano and Flash ship as downloadable previews}{Mistral AI \textbullet\ 17 December \textbullet\ weights and API}{https://mistral.ai/news/mistral-5/}{3}
+Nano has 95.2B parameters, 6.7B active, and Flash has 422.1B, 24.1B active. Both offer 1M-token contexts. Preview input/output prices per million tokens are \$0.105/\$0.30 and \$0.21/\$0.60 respectively. \srcref{4}\srcref{5} The modified MIT licence requires separate commercial terms for model-service operators or groups exceeding \$1B in revenue over 12 consecutive months, with an exception for temporary internal evaluation. \srcref{6}\srcref{7}
+\why{A lab can benchmark the weights internally before assessing the licence for a shared service.}
+
+\entry{GPT-Live-1.2 brings simultaneous speech and video to the API}{OpenAI \textbullet\ 18 December \textbullet\ live audio and video}{https://openai.com/index/introducing-gpt-live-1-2/}{8}
+The API adds ten voices, including Egyptian Arabic, bringing the total to 40. An active \texttt{gpt-live-1.2} session costs \$0.05 per minute for audio or \$0.07 with video. Backend models and tools incur separate charges. \srcref{9}
+\why{Arabic-language support teams can test camera-assisted troubleshooting with a known session cost.}
+\endgroup
+
+\newpage
+\section{Research worth reading}
+
+\entry{Separating vision planning from implementation cuts token costs}{Hanoona Rasheed et al. \textbullet\ MBZUAI and collaborators \textbullet\ arXiv:2612.29408 \textbullet\ 17 December}{https://arxiv.org/abs/2612.29408}{10}
+AutoCV-Bench asks agents to build working computer vision systems for 46 problems across six domains. Each task gets a fixed development budget ranging from one GPU for four hours to four GPUs for eight hours. The authors compare four frontier models working alone with the same models directing Claude Sonnet 5.5 as a coding agent.
+
+Delegation reduced mean development token cost from \stat{\$16.19}{per run} to \stat{\$6.59}{per run}, including both models' calls. Mean quality rose from 68.9 to 69.5 on the unified 100-point scale. The best independent agent was Claude Fable 5.2 at 72.1, while Gemini 4 Neon led the delegated setting at 72.8. The authors released the \href{https://github.com/mbzuai-oryx/autocv-bench}{code and tasks}.
+\why{A vision lab can compare planner and implementer combinations under the same GPU budget before committing to a more expensive model.}
+
+\entry{A single change to the host breaks half of software-agent solutions}{Hengjie Zhu et al. \textbullet\ TraceLite AI and Chinese Academy of Sciences \textbullet\ arXiv:2612.28863}{https://arxiv.org/abs/2612.28863}{11}
+TwinEnv-Bench pairs 93 Linux tasks with identical instructions and tests in two environments. The authors ran nine models three times per environment, totalling 5,022 runs. Mean first-attempt success fell from 99.0\% to 48.3\% after one condition changed. Only 33.6\% of target tasks passed all three attempts on average.
+
+One example makes the failure concrete. A shipment export sample ends after two pages. On the full export, the third page returns two temporary errors before succeeding. The sample passes even when the client abandons the export at the first error. The public repository includes the task and runner. \srcref{12}
+\why{Add a second deployment environment and realistic input volumes to acceptance tests for generated software.}
+
+\entry{Circuit boards that pass layout checks still fail physical tests}{Shangxu Ren et al. \textbullet\ Evolvent AI and collaborators \textbullet\ arXiv:2612.31262 \textbullet\ 18 December}{https://arxiv.org/abs/2612.31262}{13}
+PrimePCB gives 16 agent systems 50 unrouted boards and three attempts per board. The authors accepted 413 of 2,400 submissions, or 17.2\%, across manufacturing, electrical, enclosure and layout checks. GPT-6.2 Astra solved 76\% of boards at least once and 24\% on all three attempts.
+
+Of 127 audited designs that passed manufacturing and connectivity checks, 56 failed physical acceptance. The paper identifies broken signal return paths and components intruding into connector space. The authors published the \href{https://huggingface.co/datasets/EvolventAI/PrimePCB}{50-board dataset}.
+\why{Keep electrical simulation and enclosure checks in the approval process for agent-designed hardware.}
+
+\entry{Weight averaging can erase the knowledge that distinguishes a model}{Jinyu Tian \textbullet\ Beihang University \textbullet\ arXiv:2612.30467 \textbullet\ 18 December}{https://arxiv.org/abs/2612.30467}{14}
+An equal-weight merge of Llama-3-8B Instruct and MAmmoTH2 beat both parents on aggregate candidate-selection accuracy. Yet it retained 97.2\% of items both parents solved, compared with only 51.4\% and 66.9\% of the items unique to each parent. Tian also tested four other model pairs and controlled training interventions. The percentages above describe the Llama pair.
+\why{Evaluate a merged checkpoint separately on questions that only one parent could answer.}
+
+\newpage
+\section{Benchmarks, evaluations and reproductions}
+
+\textbf{Opus 5.6 leads on one broad index and places third on another.} Artificial Analysis (AA) reports a ten-point gain over Opus 5.5 at maximum effort. Vals AI places GPT-6.3 Astra and Claude Fable 5.2 ahead of the new Opus. Their evaluations emphasize different kinds of work. \srcref{15}\srcref{16}\srcref{17}
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l r r X@{}}
+\toprule
+\textbf{Evaluation} & \textbf{Opus 5.6} & \textbf{GPT-6.3 Astra} & \textbf{Reporter and configuration} \\
+\midrule
+Intelligence Index v5.1 & 65 & 61 & AA, maximum effort for both. \srcref{15}\srcref{16} \\
+Vals Index v2.3 & 70.03\% & 71.74\% & Vals AI, overall accuracy. \srcref{17} \\
+ARC-AGI-3 Standard & 81.4\% & 83.0\% & ARC Prize, maximum effort. \srcref{18}\srcref{19} \\
+ARC-AGI-3 Standard & 86.6\% & 73.4\% & ARC Prize, xhigh effort. \srcref{18}\srcref{19} \\
+ARC-AGI-3 Adapter & 100\% & 100\% & ARC Prize, best reported results with provider adapters. \srcref{18}\srcref{19} \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{The index changed} On 18 December AA replaced the hard subset of CritPt v2 with FrontierPhysics at the same 10\% weight and updated two other evaluations. Scores fell about three points on average. The table uses v5.1 throughout. Comparing its scores directly with last week's v5.0.2 would confound model changes with test changes. \srcref{15}
+
+\subsection{The workload changes the recommendation} AA measured Opus 5.6 at xhigh matching Fable 5.2 at max for \$3.35 versus \$32.63 per task. Its tests enabled Anthropic's default fallback. On AA-Briefcase, however, Opus fell from 1,789 to 1,758 Elo. Vals weights finance, coding, legal and tax by US economic output. Its ranking gives a different view of knowledge work. \srcref{16}\srcref{17}
+
+\subsection{The harness changes the result} Issue 17 had no Astra row on ARC-AGI-3. The new results show that changing effort reverses the ordering on Standard. Both models reach the ceiling with provider adapters. Compare the same harness and record effort alongside the score. \srcref{18}\srcref{19}
+
+\section{Industry, funding and policy}
+\begin{itemize}[itemsep=0.45em]
+  \item \textbf{Anthropic restricts LLM pretraining research.} The 18 December policy became concrete with Opus 5.6 on 21 December. Its classifier flags work on pretraining data, tokenizers, architectures, optimizers and scaling. Claude apps redirect affected requests to Opus 5.5, while API developers can enable fallback. Sonnet 5.6 lacks this particular classifier. \srcref{20}\srcref{1}
+  \item \textbf{OpenAI opens Voyager to prospective partners.} The 21 December programme offers companies and research organizations access to emerging models, beginning with GPT-Ada. OpenAI reports a lead on Diode's hardest PCB Gym tasks. The public leaderboard inspected on 22 December did not list Ada, so the claim remains vendor-reported. \srcref{21}\srcref{22}
+  \item \textbf{Four states seek a safety injunction.} Rhode Island, Kentucky, New Mexico and New Hampshire filed suit on 16 December against developers including OpenAI, Anthropic, Google and Meta. They seek third-party verification before further high-risk development and release. The complaint requests relief and establishes no court-ordered halt. \srcref{23}
+  \item \textbf{The US defence bill fails a House vote.} On 16 December the motion to suspend the rules and pass H.R. 11244 failed 205--216. The introduced bill includes licence denials for specified chip transfers involving countries of concern. This vote did not enact those restrictions. \srcref{24}\srcref{25}
+\end{itemize}
+
+\newpage
+\section{What to watch next week}
+\begin{itemize}[itemsep=0.45em]
+  \item \textbf{GPT-Ada on PCB Gym.} By 29 December, check whether Diode publishes Ada's hard-task score, attempt count and context setting alongside the existing eight models. \srcref{21}\srcref{22}
+  \item \textbf{Opus 5.6 outside the default environment.} Check for a TwinEnv-Bench run using the original 93 pairs and three repetitions. Opus 5.5 scored 67.4\% on the changed hosts. \srcref{11}\srcref{12}
+  \item \textbf{H.R. 11244.} Check the House roll calls for a renewed passage vote, and compare any replacement text against the introduced chip-licensing provisions. \srcref{24}\srcref{25}
+\end{itemize}
+
+\section{Sources}
+{\footnotesize
+\textcolor{brandgrey}{All links accessed 22 December 2026. Dates below are in December 2026 unless indicated. Live pages have no fixed publication date.}
+\par\vspace{0.35em}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{\#} & \textbf{Reference \textemdash\ select the title to open the primary source} \\
+\midrule
+S1 & Anthropic. \href{https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6}{Introducing Claude Opus 5.6 and Claude Sonnet 5.6}. 21 Dec. \\
+S2 & Anthropic. \href{https://platform.claude.com/docs/en/models/overview}{Models overview and API pricing}. Live documentation. \\
+S3 & Mistral AI. \href{https://mistral.ai/news/mistral-5/}{Mistral 5. Nano and Flash}. 17 Dec. \\
+S4 & Mistral AI. \href{https://docs.mistral.ai/models/mistral-5-nano}{Mistral 5 Nano specifications}. Live documentation. \\
+S5 & Mistral AI. \href{https://docs.mistral.ai/models/mistral-5-flash}{Mistral 5 Flash specifications}. Live documentation. \\
+S6 & Mistral AI. \href{https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md}{Nano preview licence}, clauses 2--3. Hugging Face. \\
+S7 & Mistral AI. \href{https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md}{Flash preview licence}, clauses 2--3. Hugging Face. \\
+S8 & OpenAI. \href{https://openai.com/index/introducing-gpt-live-1-2/}{Introducing GPT-Live-1.2 with full-duplex video}. 18 Dec. \\
+S9 & OpenAI. \href{https://developers.openai.com/api/docs/models/gpt-live-1.2}{GPT-Live-1.2 model and session pricing}. Live documentation. \\
+S10 & Rasheed et al. \href{https://arxiv.org/abs/2612.29408}{AutoCV-Bench}. arXiv:2612.29408, 17 Dec. \\
+S11 & Zhu et al. \href{https://arxiv.org/abs/2612.28863}{TwinEnv-Bench}. arXiv:2612.28863, 17 Dec, revised 19 Dec. \\
+S12 & TraceLite AI. \href{https://github.com/TraceLite-AI/TwinEnv-Bench}{TwinEnv-Bench v1.0, tasks, code and results}. GitHub. \\
+S13 & Ren et al. \href{https://arxiv.org/abs/2612.31262}{PrimePCB}. arXiv:2612.31262, 18 Dec. \\
+S14 & Tian. \href{https://arxiv.org/abs/2612.30467}{Weight Averaging Silently Drops Exclusive Knowledge}. arXiv:2612.30467, 18 Dec. \\
+S15 & Artificial Analysis. \href{https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1}{Intelligence Index v5.1 methodology update}. 18 Dec. \\
+S16 & Artificial Analysis. \href{https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6}{Claude Opus 5.6 and Sonnet 5.6 evaluation}. 21 Dec. \\
+S17 & Vals AI. \href{https://www.vals.ai/benchmarks/vals_index}{Vals Index v2.3 leaderboard and methodology}. Updated 21 Dec. \\
+S18 & ARC Prize Foundation. \href{https://arcprize.org/results/anthropic-claude-opus-5-6}{Claude Opus 5.6 verified results}. Live leaderboard. \\
+S19 & ARC Prize Foundation. \href{https://arcprize.org/results/openai-gpt-6-3-astra}{GPT-6.3 Astra verified results}. Live leaderboard. \\
+S20 & Anthropic. \href{https://www.anthropic.com/news/expanding-safeguards-ai-research}{Expanding our safeguards on AI research}. 18 Dec. \\
+S21 & OpenAI. \href{https://openai.com/index/voyager/}{Introducing OpenAI Voyager}. 21 Dec. \\
+S22 & Diode Computers. \href{https://pcbgym.diode.computer/}{PCB Gym public leaderboard}. Live results. \\
+S23 & US District Court, Rhode Island. \href{https://www.ag.ky.gov/Press\%20Release\%20Attachments/1\%20-\%20Filed\%20Complaint\%2012.16.2026.pdf}{Complaint, 1:26-cv-00944}, pp. 1, 10. Filed 16 Dec. \\
+S24 & US Congress. \href{https://www.govinfo.gov/content/pkg/BILLS-119hr11244ih/html/BILLS-119hr11244ih.htm}{H.R. 11244, introduced text}. Government Publishing Office, 8 Dec. \\
+S25 & Clerk of the US House. \href{https://clerk.house.gov/Votes/2026366}{Roll call 366, motion to suspend the rules and pass}. 16 Dec. \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{0.8em}
+{\footnotesize\color{brandgrey}
+Compiled \briefdate. Figures were checked against the linked primary sources. Research results are author-reported unless an independent evaluator is named. Corrections to \texttt{\briefauthor}.}
+\end{document}
