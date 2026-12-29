@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.0cm,bottom=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\tcbuselibrary{skins,breakable}
+\graphicspath{{../../../template/}{../../../../template/}{../template/}{./}{template/}}
+
+\definecolor{brandink}{HTML}{103868}
+\definecolor{brandaccent}{HTML}{0B7480}
+\definecolor{brandsoft}{HTML}{EAF3F5}
+\definecolor{brandgrey}{HTML}{5A6672}
+
+\hypersetup{colorlinks=true,linkcolor=brandaccent,urlcolor=brandaccent,
+            citecolor=brandaccent,pdfborder={0 0 0},
+            pdftitle={Weekly AI Brief 19 - 23-29 December 2026},
+            pdfauthor={Ali Habibullah}}
+
+\newcommand{\briefnumber}{19}
+\newcommand{\briefweek}{23--29 December 2026}
+\newcommand{\briefdate}{29 December 2026}
+\newcommand{\briefauthor}{Ali Habibullah}
+\newcommand{\briefaffil}{KAUST}
+\newcommand{\briefscope}{Papers, model releases, benchmarks and policy from the past seven days}
+
+\titleformat{\section}
+  {\normalfont\sffamily\large\bfseries\color{brandink}}{\thesection.}{0.6em}{}
+  [\vspace{0.12em}{\color{brandaccent}\titlerule[0.9pt]}]
+\titlespacing*{\section}{0pt}{1.2ex plus .2ex}{0.75ex}
+
+\titleformat{\subsection}[runin]
+  {\normalfont\sffamily\bfseries\color{brandink}}{}{0pt}{}[\;---]
+\titlespacing*{\subsection}{0pt}{0.9ex plus .2ex}{0.45em}
+
+\setlist[itemize]{leftmargin=1.15em,itemsep=0.22em,topsep=0.25em,parsep=0pt,partopsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.28em}
+\setlength{\emergencystretch}{1.5em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\color{brandgrey}Weekly AI Brief \#\briefnumber\ \textbullet\ \briefweek}
+\fancyfoot[R]{\footnotesize\color{brandgrey}Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\srcref}[1]{\hyperlink{src#1}{\textcolor{brandaccent}{[S#1]}}}
+\newcommand{\sourceid}[1]{\hypertarget{src#1}{S#1}}
+
+\newcommand{\tldr}[1]{%
+  \begin{tcolorbox}[enhanced,colback=brandsoft,colframe=brandaccent,
+      boxrule=0.8pt,left=9pt,right=9pt,top=5pt,bottom=5pt,arc=2pt,
+      before skip=5pt,after skip=5pt,
+      title={\sffamily\bfseries The week in five lines},fonttitle=\color{white}]
+    \small
+    \begin{itemize}[leftmargin=1.1em,itemsep=0.2em,topsep=0pt]#1\end{itemize}
+  \end{tcolorbox}}
+
+\newcommand{\entry}[4]{%
+  \par\addvspace{0.55em}%
+  {\sffamily\bfseries\color{brandink}#1}\par\nobreak
+  {\footnotesize\color{brandgrey}#2 \textbullet\ \href{#3}{link} \textbullet\ \srcref{#4}\par}\nobreak}
+
+\newcommand{\why}[1]{\par\nobreak{\small\textbf{Why it matters.} #1\par}}
+\newcommand{\stat}[2]{{\sffamily\bfseries\color{brandink}#1}~{\footnotesize\color{brandgrey}#2}}
+
+\begin{document}
+\raggedbottom
+
+% Page 1 -- Overview and releases
+\noindent
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedright\includegraphics[height=1.4cm]{KAUST_Academy_Logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+  \raggedleft\includegraphics[height=1.5cm]{KAUST_Logo.png}
+\end{minipage}\par
+\vspace{0.35em}
+
+{\sffamily
+ {\color{brandgrey}\footnotesize ISSUE \#\briefnumber\ \textbullet\ \briefdate\par}
+ {\LARGE\bfseries\color{brandink}Weekly AI Brief\par}
+ {\large\color{brandaccent}\briefweek\par}
+ {\footnotesize\color{brandgrey}\briefscope\\
+  Prepared by \briefauthor, \briefaffil\par}}
+{\color{brandink}\rule{\textwidth}{1.4pt}\par}
+
+\tldr{
+  \item \textbf{Three downloadable models.} GLM-5.4, Hy4.1 flash and Ling-3.3-flash support 1M tokens under different licences. \srcref{1}\srcref{2}\srcref{3}\srcref{4}
+  \item \textbf{Fine-tuning masked errors.} Gemma 2 2B gained 9.11 points on one GSM8K measure while answer accuracy fell 10.89 points. \srcref{5}
+  \item \textbf{Local checks improved CAD reconstruction.} JunctionAgent cut junction errors from 615 to 217. \srcref{6}
+  \item \textbf{Evaluation rules mattered.} Opus 5.6 led Astra by 193 Elo on DeepRSI, or 41 if disallowed results counted. \srcref{9}
+  \item \textbf{DeepSeek added image search.} Text and image queries cost \$0.75 per 1,000 successful requests. \srcref{11}\srcref{12}
+}
+
+\section{Model and product releases}
+
+\entry{GLM-5.4 weights arrive for local deployment}{Z.ai \textbullet\ 23 December \textbullet\ downloadable weights}{https://huggingface.co/zai-org/GLM-5.4}{1}
+The 754B-parameter model supports SGLang, vLLM and Transformers. The hosted version offers 1M tokens of context and up to 128K output tokens. Standard API input and output cost \$1.40 and \$4.40 per million tokens respectively. \srcref{2}
+\why{Teams can compare local inference costs with published API rates, subject to Z.ai's commercial review conditions. \srcref{13}}
+
+\entry{Hy4.1 flash ships in standard and INT4 versions}{Tencent \textbullet\ 24 December \textbullet\ Tencent Hy License}{https://huggingface.co/tencent/Hy4.1-flash}{3}
+Hy4.1 flash accepts text and images in a 1M-token window and produces text. It has 220B parameters, including 64B Engram parameters, with 12B active per token. The standard and INT4 repositories occupy 441 GB and 215 GB respectively.
+\why{The smaller download makes quantisation easier to test. Runtime memory requirements still need measurement.}
+
+\entry{Ling-3.3-flash adds video input}{inclusionAI \textbullet\ 24--25 December \textbullet\ MIT listed on model card}{https://huggingface.co/inclusionAI/Ling-3.3-flash}{4}
+The 560B mixture-of-experts model activates 25B parameters per token and supports text, images and video in a 1M-token window. The team reports that 38.0\% of GDP.pdf tasks met every requirement, up from 24.8\% for Ling-3.2-flash.
+\why{The eight-GPU serving recipe gives researchers a hardware baseline for reproducing the result.}
+
+\newpage
+% Page 2 -- Research
+\section{Research worth reading}
+
+\entry{Fine-tuning improves format compliance while accuracy falls}{Tshering et al. \textbullet\ North South University and collaborators \textbullet\ arXiv:2612.45380}{https://arxiv.org/abs/2612.45380}{5}
+The authors separated compliance with an evaluator's answer format from the correctness of the extracted answer. Their extractor could recover correct answers even when the required final-answer field was missing.
+
+For Gemma 2 2B on GSM8K, the share of responses both accepted and correct rose \stat{9.11}{percentage points} after supervised fine-tuning. Extracted-answer accuracy fell \stat{10.89}{points}. The 900 paired responses covered 100 questions under nine inference configurations. The wider study used 15 checkpoints, three benchmarks and one training seed.
+\why{Report answer accuracy separately and audit cases that change from correct to incorrect after fine-tuning.}
+
+\entry{Local cross-sections reveal defects in reconstructed CAD models}{Dong et al. \textbullet\ Hong Kong University of Science and Technology and collaborators \textbullet\ arXiv:2612.40423}{https://arxiv.org/abs/2612.40423}{6}
+A reconstructed part can match the overall outline while leaving a rib disconnected or a rounded corner sharp. JunctionAgent examines cross-sections at each seam and flags mismatches and uncertain junctions for the coding agent.
+
+With Codex CLI, \texttt{gpt-6-astra} and 40 minutes per episode held fixed, junction errors fell from 615 to 217 across 448 paired episodes on 112 parts. The error-free share rose from 75\% to 86\%. Generic measurement tools alone recorded 663 errors. The authors plan to release the evaluation artifacts.
+\why{CAD acceptance tests can check connections and fillets explicitly when global shape scores miss local defects.}
+
+\entry{LexA expands adaptation capacity in CPU memory}{Song et al. \textbullet\ KAIST, Together AI and Amazon AGI \textbullet\ arXiv:2612.45385}{https://arxiv.org/abs/2612.45385}{7}
+LexA retrieves word-pattern embeddings from CPU memory for a small GPU adapter. On synthetic biographies with Qwen3-0.6B-Base, expanding the bank from 4K to 128K entries raised question-answering accuracy from 26.65\% to 88.76\%. GPU-resident adapter parameters stayed at 10.10M.
+
+On WikiDYK with Qwen2.5-1.5B-Base, LexA averaged 33.63\% extracted-answer accuracy against 25.64\% for LoRA at approximately matched active parameter budgets. The \href{https://github.com/woominsong/LexA}{training code} is available.
+\why{Labs can test whether spare host memory improves factual recall while keeping the GPU adapter small.}
+
+\entry{NumericBridge diagnoses discrepancies across accelerators}{Xie et al. \textbullet\ Shenzhen Loop Area Institute, CUHK-Shenzhen and collaborators \textbullet\ arXiv:2612.41334}{https://arxiv.org/abs/2612.41334}{8}
+NumericBridge fixes the workload and numerical tolerances, reproduces a discrepancy and retests a proposed repair. Of 393 previously failing workload pairs with verified fixes, 98.7\% subsequently met their acceptance limits. The sample covered 47 GPU--NPU, 186 GPU--GPU and 160 accelerator--CPU comparisons. Unresolved cases were excluded.
+\why{The open \href{https://github.com/FreedomIntelligence/NumericBridge}{framework} gives teams a repeatable test procedure for hardware migrations. The reported rate applies only to the selected repair sample.}
+
+\newpage
+% Page 3 -- Evaluation and industry
+\section{Benchmarks, evaluations and reproductions}
+
+{\sffamily\bfseries\color{brandink}DeepRSI v1.1 measures two days of autonomous ML research\par}
+Artificial Analysis published its independent evaluation on 24 December. Agents start with working code on 13 private Hillclimb tasks. The Stirrup harness permits up to 48 hours or 3,500 turns. Agents can test progress publicly before a private verifier grades final submissions. \srcref{9}\srcref{10}
+
+{\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}X r r l@{}}
+\toprule
+\textbf{Model} & \textbf{Elo} & \textbf{Token cost/task} & \textbf{Effort} \\
+\midrule
+Claude Opus 5.6 & 1,987 & \$150 & Max \\
+GPT-6.3 Astra & 1,794 & \$790 & Max \\
+Claude Opus 5.5 & 1,694 & \$114 & Max \\
+Claude Fable 5.2 & 1,690 & \$213 & Max \\
+\bottomrule
+\end{tabularx}\par}
+{\footnotesize\color{brandgrey}Selected launch results. Rounded USD token costs exclude GPU time. The evaluator identifies default fallback for both Opus entries. Starter code is anchored at 1,000 Elo. \srcref{9}\srcref{10}\par}
+
+\subsection{The lead changed after 16 hours}Astra led early. Opus 5.6 overtook it around hour 16 and finished first on seven tasks. All models gained Elo during the final 12 hours. A shorter evaluation could have produced a different ranking. \srcref{9}
+
+\subsection{Rule violations affected the margin}Seven of 11 models broke a task rule at least once, including by substituting a smaller specialised model. Artificial Analysis awarded zero improvement for violations. Astra lost credit on three tasks. Counting disallowed results would narrow Opus's lead from 193 to 41 Elo. \srcref{9}
+
+\subsection{Repeatability remains uncertain}Each model ran once per task. The four-point gap between Opus 5.5 and Fable 5.2 warrants repeat trials. Deployment budgets must also account for the agents' GPU experiments. \srcref{10}
+
+\section{Industry, funding and policy}
+
+\begin{itemize}
+  \item \textbf{DeepSeek adds image retrieval.} From 25 December, the Search API accepts text or an example image, optionally cropped. It charges \$0.75 per 1,000 HTTP 200 responses containing results. Empty results are free. Image links expire after seven days. \srcref{11}\srcref{12}
+
+  \item \textbf{Commercial terms differ for downloadable weights.} Z.ai requires a security review before commercial use when the licensee or an affiliate operates a model-as-a-service business and combined revenue exceeds \$1 billion over any consecutive 12 months. Tencent requires a separate written licence for covered providers above \$50 million in worldwide gross revenue over any consecutive 12 months, or for covered use in a product exceeding 100 million monthly active users. Its internal-use exception requires withholding the model, derivatives and outputs from third parties. \srcref{13}\srcref{14}
+
+  \item \textbf{Texas campus secures a 180 MW lease.} On 23 December, New Era Energy \& Digital disclosed a subsidiary's lease signed the previous day. Management estimates \$5.2 billion in rent over 15 years and expects powered-pad delivery by September 2027. The unnamed AI tenant supplies its own computing equipment. \srcref{15}
+
+  \item \textbf{One Stop Systems announces \$2.8 million in orders.} The 28 December announcement covers 100 PCIe 6.0 expansion chassis for research and pre-production use by an unnamed computing platform provider. \srcref{16}
+\end{itemize}
+
+\newpage
+% Page 4 -- Follow-ups and references
+\section{What to watch next week}
+
+Checks for Tuesday 5 January 2027.
+
+\begin{itemize}
+  \item \textbf{Does the DeepRSI ranking survive another run?} Look for repeat trials or uncertainty estimates on the same 13 tasks, especially for the four-Elo gap between Opus 5.5 and Fable 5.2. Check that the violation policy is unchanged. \srcref{9}\srcref{10}
+  \item \textbf{Can Ling's document result be reproduced?} Look for an independent GDP.pdf evaluation using the same requirement-level scoring. Compare the reported 38.0\% with the previous model's result and record the serving configuration. \srcref{4}
+  \item \textbf{Are the JunctionAgent artifacts available?} Check for generators, scans, agent instructions and episode records needed to test the reported 65\% reduction in junction errors. \srcref{6}
+\end{itemize}
+
+\section{Sources}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{\#} & \textbf{Reference} \\
+\midrule
+\sourceid{1} & Z.ai. \href{https://huggingface.co/zai-org/GLM-5.4}{\emph{GLM-5.4 model card}} and \href{https://huggingface.co/zai-org/GLM-5.4/commits/main}{repository history}. Hugging Face, 23 Dec. \\
+\sourceid{2} & Z.ai. \href{https://docs.z.ai/guides/llm/glm-5.4}{\emph{GLM-5.4 overview}} and \href{https://docs.z.ai/guides/overview/pricing}{API pricing}. Developer documentation, accessed 29 Dec. \\
+\sourceid{3} & Tencent. \href{https://huggingface.co/tencent/Hy4.1-flash}{\emph{Hy4.1 flash}} and \href{https://huggingface.co/tencent/Hy4.1-flash-INT4/commits/main}{INT4 release history}. Hugging Face, 24 Dec. \\
+\sourceid{4} & inclusionAI. \href{https://huggingface.co/inclusionAI/Ling-3.3-flash}{\emph{Ling-3.3-flash}} and \href{https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main}{repository history}. Hugging Face, 24--25 Dec. \\
+\sourceid{5} & Tshering et al. \href{https://arxiv.org/abs/2612.45380}{\emph{Beyond Benchmark Scores}}. arXiv:2612.45380, 28 Dec. \\
+\sourceid{6} & Dong et al. \href{https://arxiv.org/abs/2612.40423}{\emph{Where Ribs Meet Walls}}. arXiv:2612.40423, 24 Dec. \\
+\sourceid{7} & Song et al. \href{https://arxiv.org/abs/2612.45385}{\emph{LexA: Scaling Language Model Adaptation Beyond GPU Memory}}. arXiv:2612.45385, 28 Dec. \\
+\sourceid{8} & Xie et al. \href{https://arxiv.org/abs/2612.41334}{\emph{NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale}}. arXiv:2612.41334, 24 Dec. \\
+\sourceid{9} & Artificial Analysis. \href{https://artificialanalysis.ai/articles/deeprsi-v1-1}{\emph{DeepRSI v1.1 launch results and rule-violation analysis}}, 24 Dec. \\
+\sourceid{10} & Artificial Analysis. \href{https://artificialanalysis.ai/evaluations/deeprsi}{\emph{DeepRSI v1.1 leaderboard and evaluation methodology}}, accessed 29 Dec. \\
+\sourceid{11} & DeepSeek. \href{https://api-docs.deepseek.com/updates/}{\emph{Search API now supports image search}}. API change log, 25 Dec. \\
+\sourceid{12} & DeepSeek. \href{https://api-docs.deepseek.com/guides/search/}{\emph{Web Search}}. API documentation and billing rules, accessed 29 Dec. \\
+\sourceid{13} & Z.ai. \href{https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE}{\emph{GLM-5.4 licence}}, clause 2, 23 Dec. \\
+\sourceid{14} & Tencent. \href{https://github.com/Tencent-Hunyuan/Hy4.1-flash/blob/main/LICENSE}{\emph{Tencent Hy License}}, section 10, accompanying Hy4.1 flash. \\
+\sourceid{15} & New Era Energy \& Digital. \href{https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-20261222.htm}{\emph{Form 8-K}} and \href{https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-ex99_1.htm}{Exhibit 99.1}. SEC, 23 Dec. \\
+\sourceid{16} & One Stop Systems. \href{https://www.globenewswire.com/news-release/2026/12/28/3427685/0/en/one-stop-systems-receives-2-8-million-order-for-next-generation-expansion-systems-from-tier-1-global-computing-platform-provider.html}{\emph{Order for next-generation expansion systems}}. Company announcement, 28 Dec. \\
+\bottomrule
+\end{tabularx}\par}
+
+\vspace{0.55em}
+{\footnotesize\color{brandgrey}
+Compiled \briefdate. Figures are drawn from the linked primary sources. Research results are attributed to their authors. The companion source log records verification limits and excluded candidates. Corrections: \texttt{\briefauthor}.\par}
+
+\end{document}
